@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelMate | Your Travel Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#home" class="logo" id="homeLink">TravelMate<span>.</span></a>
+      <nav class="main-nav">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#create-trip">Plan a Trip</a>
+        <a href="#my-trips">My Trips</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+          <h1>Explore the world.<br><span>Make memories.</span></h1>
+          <p class="hero-description">
+            Plan your trips, organize your activities and keep your journey details in one place.
+          </p>
+          <a href="#create-trip" class="primary-button">Start Your Journey</a>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000"
+               alt="Beautiful mountain destination">
+        </div>
+      </div>
+    </section>
+
+    <section class="features section-padding" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">TRAVEL MADE SIMPLE</p>
+          <h2>Everything you need to plan</h2>
+          <p>Keep your travel plans organized from beginning to end.</p>
+        </div>
+
+        
+      <div class="feature-grid">
+        <button type="button" class="feature-card" data-feature="plan">
+          <div class="feature-icon">🧳</div>
+          <h3>Plan Your Trips</h3>
+          <p>Create and edit trips with destinations, dates and travellers.</p>
+          <span class="feature-link">Plan a Trip →</span>
+        </button>
+
+        <button type="button" class="feature-card" data-feature="itinerary">
+          <div class="feature-icon">📅</div>
+          <h3>Daily Itinerary</h3>
+          <p>Organize your journey day by day.</p>
+          <span class="feature-link">View Itinerary →</span>
+        </button>
+
+        <button type="button" class="feature-card" data-feature="activities">
+          <div class="feature-icon">🎯</div>
+          <h3>Activities</h3>
+          <p>Add activities and keep track of your daily plans.</p>
+          <span class="feature-link">Manage Activities →</span>
+        </button>
+
+        <button type="button" class="feature-card" data-feature="budget">
+          <div class="feature-icon">💰</div>
+          <h3>Manage Budget</h3>
+          <p>Keep your trip budget and expenses organized.</p>
+          <span class="feature-link">View Budget →</span>
+        </button>
+        <button type="button" class="feature-card" data-feature="places">
+          <div class="feature-icon">📍</div>
+          <h3>Places to Visit</h3>
+          <p>Save attractions and places you want to explore.</p>
+          <span class="feature-link">Manage Places →</span>
+        </button>
+        <button type="button" class="feature-card" data-feature="packing">
+          <div class="feature-icon">🎒</div>
+          <h3>Packing Checklist</h3>
+          <p>Prepare your luggage and track packed items.</p>
+          <span class="feature-link">Open Checklist →</span>
+        </button>
+      </div>
+      </div>
+    </section>
+
+    <section class="create-section section-padding" id="create-trip">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">LET'S GET STARTED</p>
+          <h2 id="tripFormHeading">Create a New Trip</h2>
+          <p id="tripFormDescription">Enter your trip details to begin planning.</p>
+        </div>
+
+        <form id="tripForm" class="trip-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="tripName">Trip Name</label>
+              <input type="text" id="tripName" placeholder="Example: Goa Vacation" required>
+            </div>
+
+            <div class="form-group">
+              <label for="destination">Destination</label>
+              <input type="text" id="destination" placeholder="Example: Goa, India" required>
+            </div>
+
+            <div class="form-group">
+              <label for="startDate">Start Date</label>
+              <input type="date" id="startDate" required>
+            </div>
+
+            <div class="form-group">
+              <label for="endDate">End Date</label>
+              <input type="date" id="endDate" required>
+            </div>
+
+            <div class="form-group">
+              <label for="duration">Trip Duration</label>
+              <input type="text" id="duration" placeholder="Automatically calculated" readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="budget">Total Budget</label>
+              <input type="number" id="budget" min="0" step="0.01" placeholder="Example: 25000" required>
+            </div>
+
+            <div class="form-group">
+              <label for="currency">Currency</label>
+              <select id="currency">
+                <option value="INR">INR - Indian Rupee</option>
+                <option value="USD">USD - US Dollar</option>
+                <option value="EUR">EUR - Euro</option>
+                <option value="GBP">GBP - British Pound</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="travellers">Traveller Names</label>
+              <textarea id="travellers" rows="3" placeholder="Enter one traveller name per line"></textarea>
+              <small>Enter each traveller's name on a separate line.</small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="coverImage">Cover Image URL (Optional)</label>
+              <input type="url" id="coverImage" placeholder="Paste a direct image URL">
+              <small>Leave empty to use the default trip image.</small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="saveTripButton" class="primary-button">Create Trip</button>
+            <button type="button" id="cancelEditButton" class="secondary-button" hidden>Cancel Editing</button>
+            <button type="reset" id="clearTripButton" class="secondary-button">Clear Form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="trips-section section-padding" id="my-trips">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">YOUR ADVENTURES</p>
+          <h2>My Trips</h2>
+          <p>Your saved trips will appear here.</p>
+        </div>
+        <div class="trip-tools">
+          <div class="form-group">
+            <label for="tripSearch">Search trips</label>
+            <input type="search" id="tripSearch" placeholder="Search by trip name or destination">
+          </div>
+          <div class="form-group">
+            <label for="tripSort">Sort trips</label>
+            <select id="tripSort">
+              <option value="newest">Newest first</option>
+              <option value="name">Trip name (A–Z)</option>
+              <option value="start">Start date (earliest first)</option>
+              <option value="budget">Budget (highest first)</option>
+            </select>
+          </div>
+        </div>
+        <p id="tripResultCount" class="trip-result-count" aria-live="polite"></p>
+        <div id="tripList" class="trip-grid"></div>
+      </div>
+    </section>
+
+    <section class="dashboard-section section-padding" id="tripDashboard" hidden>
+      <div class="container">
+        <button type="button" id="backToTrips" class="secondary-button back-button">
+          ← Back to My Trips
+        </button>
+        <div id="dashboardContent"></div>
+      </div>
+    </section>
+
+    <section class="about-section section-padding" id="about">
+      <div class="container about-content">
+        <p class="eyebrow">ABOUT TRAVELMATE</p>
+        <h2>Travel planning, all in one place.</h2>
+        <p>
+          TravelMate helps you organize trip details and plan your journey one day at a time.
+          Your trips and activities are saved in your browser.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 TravelMate. Plan your journey, create memories.</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
